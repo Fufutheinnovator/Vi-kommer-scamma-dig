@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vi säljer saker - Datorer</title>
+
+    <style>
+        /* Grundläggande layout och färger från originalkoden */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            color: #303030;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header med exakt samma bakgrundsfärg */
+        header {
+            background-color: #353535;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        /* Varukorgs-räknare uppe i hörnet */
+        .cart-badge {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #363636;
+            border: 2px solid #969696;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cart-badge:hover {
+            border-color: yellow;
+            color: yellow;
+        }
+
+        /* Navigering med exakt samma bakgrund och hover */
+        nav {
+            background-color: #363636;
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #4a4a4a;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: yellow;
+        }
+
+        /* Banner med exakt samma gradient (#363636 till #969696) */
+        .banner {
+            background: linear-gradient(90deg, #363636, #969696);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            margin: 20px auto;
+            max-width: 1100px;
+            width: calc(100% - 40px);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px #ccc;
+        }
+
+        .banner h1 {
+            font-size: 35px;
+            margin: 0 0 10px 0;
+        }
+
+        .banner p {
+            font-size: 18px;
+            margin: 0;
+            color: #f2f4f7;
+        }
+
+        /* Filter-knappar */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 20px 20px 20px;
+        }
+
+        .filter-btn {
+            background-color: #363636;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover {
+            color: yellow;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background-color: #353535;
+            color: yellow;
+            box-shadow: 0 2px 6px #999;
+        }
+
+        /* Produkt-rutnät (baserat på .categories i din originalkod) */
+        .products-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        /* Produktkort (baserat på .category i din originalkod) */
+        .product-card {
+            background-color: white;
+            width: 260px;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ccc;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 15px #999;
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: #363636;
+            color: yellow;
+        /* Platshållare för datorbilder */
+        .computer-visual {
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            background-color: #f2f4f7;
+            border: 2px dashed #969696;
+            border-radius: 8px;
+            padding: 10px;
+            color: #969696;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            user-select: none;
+        }
+
+        .product-card h3 {
+            color: #303030;
+            margin: 10px 0 8px 0;
+            font-size: 20px;
+        }
+
+        .specs {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 15px 0;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .price-tag {
+            font-size: 24px;
+            font-weight: bold;
+            color: #303030;
+            margin: 10px 0 15px 0;
+        }
+
+        .old-price {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: #969696;
+            display: block;
+            font-weight: normal;
+        }
+
+        /* Köp-knapp i samma mörkgrå stil */
+        .buy-btn {
+            background-color: #363636;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .buy-btn:hover {
+            background-color: #353535;
+            color: yellow;
+        }
+
+        /* Notis-ruta (istället för alert) */
+        .toast-notification {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #353535;
+            color: white;
+            border-left: 5px solid yellow;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            max-width: 320px;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast-title {
+            font-weight: bold;
+            color: yellow;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        /* Footer med exakt samma bakgrundsfärg (#343435) */
+        footer {
+            background-color: #343435;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        /* Responsiv anpassning för mindre skärmar */
+        @media (max-width: 650px) {
+            header {
+                font-size: 22px;
+                padding-bottom: 55px;
+            }
+            .cart-badge {
+                top: auto;
+                bottom: 10px;
+                right: 50%;
+                transform: translateX(50%);
+            }
+            nav a {
+                margin: 0 10px;
+                font-size: 14px;
+            }
+            .banner h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        Vi kommer scamma dig
+        <div class="cart-badge" onclick="showCartSummary()" title="Klicka för att se din kundvagn">
+            🛒 Kundvagn: <span id="cart-count">0</span> st (<span id="cart-total">0</span> kr)
+        </div>
+    </header>
+
+    <!-- Navigering -->
+    <nav>
+        <a href="Index.html">Hem</a>
+        <a href="unitled 2.html" class="active">Datorer</a>
+        <a href="#gaming" onclick="filterProducts('gaming', event)">Gaming</a>
+        <a href="#kontakt" onclick="showContactInfo(event)">Kontakt</a>
+    </nav>
+
+    <!-- Banner för datorsortimentet -->
+    <div class="banner">
+        <h1>Vårt Exklusiva Datorsortiment</h1>
+        <p>Garanterat begagnade delar i helt nya lådor – betala i förskott och hoppas på det bästa!</p>
+    </div>
+
+    <!-- Filtreringsknappar -->
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterProducts('alla', event)">Alla datorer</button>
+        <button class="filter-btn" onclick="filterProducts('gaming', event)">Gaming-datorer</button>
+        <button class="filter-btn" onclick="filterProducts('barbar', event)">Bärbara</button>
+        <button class="filter-btn" onclick="filterProducts('kontor', event)">Kontor & Arbete</button>
+    </div>
+
+    <!-- Produkt-rutnät -->
+    <main class="products-grid" id="products-container">
+
+        <!-- Dator 1: Gaming -->
+        <div class="product-card" data-category="gaming">
+            <span class="badge">MEST SÅLD</span>
+              <img src="c:\Users\fuad.yusuf\Videos\Captures\Webb appsish piuet\e9dc416a-7766-40f8-9bf9-808ff3e60839.webp" alt="alternatetext">
+            <h3>ScamMaster RTX 9090</h3>
+            <ul class="specs">
+                <li><strong>Processor:</strong> Intel Core i15 (från 2014)</li>
+                <li><strong>Grafikkort:</strong> Målat träblock med RGB</li>
+                <li><strong>RAM:</strong> 64 GB (nedladdat)</li>
+                <li><strong>Lagring:</strong> 2 TB Luft</li>
+            </ul>
+            <div>
+                <div class="price-tag">
+                    <span class="old-price">29 990 kr</span>
+                    18 499 kr
+                </div>
+                <button class="buy-btn" onclick="addToCart('ScamMaster RTX 9090', 18499)">Köp nu</button>
+            </div>
+        </div>
+
+        <!-- Dator 2: gaming -->
+        <div class="product-card" data-category="gaming">
+            <span class="badge">LÄTTVIKT</span>
+            <img src="https://static.cybertron.com/clx-v2/components/cas-crs-3500mb/gallery/1.webp" alt="alternatetext">
+            <h3>Horus ICUE 3500x white</h3>
+            <ul class="specs">
+                <li><strong>Processor:</strong> 14" Intel® Core™ i7-14700F 2.10GHz</li>
+                <li><strong>Video card:</strong> NVIDIA® GeForce® RTX™ 5060 8GB GDDR7</li>
+                <li><strong>RAM:</strong> 16 GB DDR2</li>
+            </ul>
+            <div>
+                <div class="price-tag">
+                    <span class="old-price">60 000kr</span>
+                    
+                </div>
+                <button class="buy-btn" onclick="addToCart('', 60000)">Köp nu</button>
+            </div>
+        </div>
+
+        <!-- Dator 3: Kontor -->
+        <div class="product-card" data-category="kontor">
+            <div class="computer-visual">Bild place</div>
+            <h3>....2000</h3>
+            <ul class="specs">
+                <li><strong>Processor:</strong>....</li>
+                <li><strong>Operativsystem:</strong> .....</li>
+                <li><strong>RAM:</strong> 512 MB</li>
+                <li><strong>Ingår:</strong> ....</li>
+            </ul>
+            <div>
+                <div class="price-tag">
+                    <span class="old-price">6 990 kr</span>
+                    4 290 kr
+                </div>
+                <button class="buy-btn" onclick="addToCart('Kontorshjälten 2000', 4290)">Köp nu</button>
+            </div>
+        </div>
+
+        <!-- Dator 4: Gaming -->
+        <div class="product-card" data-category="gaming">
+            <span class="badge">EXTREM</span>
+          <img src="c:\Users\fuad.yusuf\Videos\Captures\Webb appsish piuet\1 (1).webp" alt="alternatetext">
+            <h3></h3>
+            <ul class="specs">
+                <li><strong>Prestanda:</strong> Kan göra backlfips>
+                <li><strong>Kylning:</strong> Lucas blåser</li>
+                <li><strong>RAM:</strong> 32 GB Tejpade stickor</li>
+                <li><strong>Ljudnivå:</strong> Som en dammsugare</li>
+            </ul>
+            <div>
+                <div class="price-tag">
+                    <span class="old-price">24 000 kr</span>
+                    15 750 kr
+                </div>
+                <button class="buy-btn" onclick="addToCart('...', 15750)">Köp nu</button>
+            </div>
+        </div>
+
+        <!-- Dator 5: Bärbar -->
+        <div class="product-card" data-category="barbar">
+         <img src="c:\Users\fuad.yusuf\Videos\Captures\Webb appsish piuet\4213604_12_900x900_t_g.webp" alt="alternatetext">
+            <h3> ASUS  Vivobook 16 D1605NAQ-SH198W 16 bärbar dator</h3>
+            <ul class="specs">
+                <li><strong>Funktion:</strong>Det kan hälpa dig flygga</li>
+                <li><strong>Skärm:</strong> 16 WUXGA-display (1920 x 1200), OLED-panel</li>
+                <li><strong>Lagring:</strong> 3 Mg </li>
+                <li><strong>Laddare:</strong>Har exploderats förut </li>
+            </ul>
+            <div>
+                <div class="price-tag">
+                    <span class="old-price">12 990 kr</span>
+                    8 490 kr
+                </div>
+                <button class="buy-btn" onclick="addToCart('Värmeelementet X1', 8490)">Köp nu</button>
+            </div>
+        </div>
+
+        <!-- Dator 6: Kontor -->
+        <div class="product-card" data-category="kontor">
+            <span class="badge">BUDGET</span>
+            <div class="computer-visual">Bild place</div>
+            <h3>.....</h3>
+            <ul class="specs">
+                <li><strong>Storlek:</strong> Som en matlåda</li>
+                <li><strong>Klarar av:</strong> Anteckningar (ibland)</li>
+                <li><strong>WiFi:</strong> Endast i nedförsbacke</li>
+                <li><strong>Garanti:</strong> Upphör när du blinkar</li>
+            </ul>
+            <div>
+                <div class="price-tag">
+                    <span class="old-price">3 500 kr</span>
+                    1 999 kr
+                </div>
+                <button class="buy-btn" onclick="addToCart('Miniräknaren Mini-PC', 1999)">Köp nu</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Notis-ruta för interaktion -->
+    <div id="toast" class="toast-notification">
+        <span class="toast-title" id="toast-title">Tillagd i kundvagnen!</span>
+        <span id="toast-message">Produkten är redo att scamma dig.</span>
+    </div>
+
+    <!-- Footer med exakt samma färg (#343435) -->
+    <footer>
+        &copy; 2026 Vi kommer scamma dig AB – Alla priser är inklusive moms och påhittade avgifter. Ingen ångerrätt!
+    </footer>
+
+    <script>
+        // Håller koll på varukorgen
+        let cartItems = [];
+        let totalSum = 0;
+        let toastTimeout;
+
+        // Funktion för att lägga till dator i kundvagnen
+        function addToCart(productName, price) {
+            cartItems.push({ name: productName, price: price });
+            totalSum += price;
+
+            // Uppdatera räknaren i headern
+            document.getElementById('cart-count').textContent = cartItems.length;
+            document.getElementById('cart-total').textContent = totalSum.toLocaleString('sv-SE');
+
+            // Visa bekräftelse-notis
+            showToast(
+                'Tillagd i kundvagnen!',
+                `${productName} (${price.toLocaleString('sv-SE')} kr) har lagts till. Swisha nu!`
+            );
+        }
+
+        // Funktion för att filtrera datorer efter kategori
+        function filterProducts(category, event) {
+            if (event) {
+                event.preventDefault();
+            }
+
+            // Uppdatera aktiv knapp-stil
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            if (event && event.target.classList.contains('filter-btn')) {
+                event.target.classList.add('active');
+            } else {
+                // Om man klickade på "Gaming" i toppmenyn
+                buttons.forEach(btn => {
+                    if (btn.textContent.toLowerCase().includes(category)) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+
+            // Visa/dölj kort baserat på vald kategori
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'alla' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Visar sammanfattning av kundvagnen
+        function showCartSummary() {
+            if (cartItems.length === 0) {
+                showToast('Tom kundvagn', 'Du har inte valt någon dator att bli lurad på ännu!');
+            } else {
+                showToast(
+                    `Din kundvagn (${cartItems.length} st)`,
+                    `Totalt att betala: ${totalSum.toLocaleString('sv-SE')} kr. Leveranstid: 3–5 arbetsår.`
+                );
+            }
+        }
+
+        // Visar kontaktinfo vid klick på Kontakt-länken
+        function showContactInfo(event) {
+            event.preventDefault();
+            showToast(
+                'Kontakta oss',
+                'Kundtjänst har tyvärr stängt permanent. Skicka inga mejl!'
+            );
+        }
+
+        // Hjälpfunktion för att visa notis-rutan nere till höger
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.add('show');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+    </script>
+
+</body>
+</html>
